@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Jihadur Rahaman | Premium Video Portal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-body: #020617;
+            --bg-card: #0f172a;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Layout */
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            height: 100vh;
+            gap: 15px;
+            padding: 15px;
+        }
+
+        /* Left Side: Profile Section */
+        .sidebar-profile {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 30px 20px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+        }
+
+        .name { font-size: 1.4rem; font-weight: 700; margin-bottom: 5px; }
+        .title { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 30px; text-transform: uppercase; }
+
+        .links-container { width: 100%; margin-top: auto; }
+        .profile-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .mail-btn { background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); border: 1px solid var(--border); }
+        .mail-btn:hover { background: rgba(255, 255, 255, 0.08); color: white; }
+
+        .linkedin-btn { background: #0077b5; color: white; font-weight: 600; }
+        .linkedin-btn:hover { background: #005a8a; transform: translateY(-2px); }
+
+        /* Center: Player Section */
+        .player-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .video-wrapper {
+            background: #000;
+            border-radius: 20px;
+            flex-grow: 1;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        /* Specific Responsive Iframe Control */
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100% !important;
+            height: 100% !important;
+            border: none;
+        }
+
+        .now-playing {
+            background: var(--bg-card);
+            padding: 15px 25px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .status-pill {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-pill::before { content: ""; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+
+        /* Right Side: Channel List */
+        .channel-sidebar {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .list-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .channel-list {
+            list-style: none;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .channel-item {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid transparent;
+        }
+
+        .channel-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .channel-item.active {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: var(--accent);
+        }
+
+        .channel-item.active .ch-name { color: var(--accent); font-weight: 700; }
+
+        .ch-info { display: flex; align-items: center; gap: 12px; }
+        .ch-id { font-size: 0.7rem; font-weight: 800; opacity: 0.3; }
+        .quality { font-size: 0.65rem; background: #1e293b; padding: 2px 6px; border-radius: 4px; color: var(--text-secondary); }
+
+        /* Mobile View */
+        @media (max-width: 1024px) {
+            .app-container { grid-template-columns: 1fr 320px; }
+            .sidebar-profile { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            body { overflow: auto; }
+            .app-container { grid-template-columns: 1fr; height: auto; }
+            .video-wrapper { height: 250px; flex-grow: 0; }
+            .channel-sidebar { height: 400px; }
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Profile Section -->
+        <aside class="sidebar-profile">
+            <div class="avatar-box">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <h1 class="name">Md Jihadur Rahaman</h1>
+            <p class="title">Curious Learner | Tech Enthusiast</p>
+
+            <div class="links-container">
+                <a href="mailto:jr_jihad@yahoo.com" class="profile-link mail-btn">
+                    <i class="fa-regular fa-envelope"></i>
+                    jr_jihad@yahoo.com
+                </a>
+                <a href="https://www.linkedin.com/in/mdjihadurrahaman" target="_blank" class="profile-link linkedin-btn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                    LinkedIn Profile
+                </a>
+            </div>
+        </aside>
+
+        <!-- Player Section -->
+        <main class="player-section">
+            <div class="video-wrapper" id="videoContainer">
+                <!-- First Channel Iframe by default -->
+                <iframe src="https://cdn.stmify.com/embed-free/v1/tsn-1-ca-jw" width="100%" height="500px" marginheight="0" marginwidth="0" scrolling="no" frameborder="0" allowfullscreen allow="encrypted-media"></iframe>
+            </div>
+            
+            <div class="now-playing">
+                <h2 id="currentChannelName" style="font-size: 1.1rem;">TSN 1</h2>
+                <div class="status-pill">STABLE LIVE</div>
+            </div>
+        </main>
+
+        <!-- Channel List Section -->
+        <aside class="channel-sidebar">
+            <div class="list-header">
+                <i class="fa-solid fa-list-ul" style="color: var(--accent);"></i>
+                Channel Playlist
+            </div>
+            <div class="channel-list">
+                <!-- Channel 1 -->
+                <div class="channel-item active" onclick="loadVideo(1, 'TSN 1', this)">
+                    <div class="ch-info">
+                        <span class="ch-id">01</span>
+                        <span class="ch-name">TSN 1</span>
+                    </div>
+                    <span class="quality">HD</span>
+                </div>
+
+                <!-- Channel 2 -->
+                <div class="channel-item" onclick="loadVideo(2, 'Caze TV', this)">
+                    <div class="ch-info">
+                        <span class="ch-id">02</span>
+                        <span class="ch-name">Caze TV</span>
+                    </div>
+                    <span class="quality">LIVE</span>
+                </div>
+
+                <!-- Channel 3 -->
+                <div class="channel-item" onclick="loadVideo(3, 'Telemundo', this)">
+                    <div class="ch-info">
+                        <span class="ch-id">03</span>
+                        <span class="ch-name">Telemundo</span>
+                    </div>
+                    <span class="quality">STABLE</span>
+                </div>
+
+                <!-- Channel 4 -->
+                <div class="channel-item" onclick="loadVideo(4, 'DSports', this)">
+                    <div class="ch-info">
+                        <span class="ch-id">04</span>
+                        <span class="ch-name">DSports</span>
+                    </div>
+                    <span class="quality">720P</span>
+                </div>
+
+                <!-- Channel 5 -->
+                <div class="channel-item" onclick="loadVideo(5, 'FIFA+', this)">
+                    <div class="ch-info">
+                        <span class="ch-id">05</span>
+                        <span class="ch-name">FIFA+</span>
+                    </div>
+                    <span class="quality">4K</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Store EXACT iframe strings as per your college requirement
+        // Added 'https:' to ensure it loads from local file system
+        const channelDatabase = {
+            1: '<iframe src="https://cdn.stmify.com/embed-free/v1/tsn-1-ca-jw" width="100%" height="500px" marginheight="0" marginwidth="0" scrolling="no" frameborder="0" allowfullscreen allow="encrypted-media"></iframe>',
+            2: '<iframe src="https://cdn.stmify.com/embed-free/v1/cazetv-br-jw" width="100%" height="500px" marginheight="0" marginwidth="0" scrolling="no" frameborder="0" allowfullscreen allow="encrypted-media"></iframe>',
+            3: '<iframe src="https://cdn.stmify.com/embed-free/v1/telemundo-us-jw" width="100%" height="500px" marginheight="0" marginwidth="0" scrolling="no" frameborder="0" allowfullscreen allow="encrypted-media"></iframe>',
+            4: '<iframe src="https://cdn.stmify.com/embed-free/v1/dsports-es-jw" width="100%" height="500px" marginheight="0" marginwidth="0" scrolling="no" frameborder="0" allowfullscreen allow="encrypted-media"></iframe>',
+            5: '<iframe src="https://cdn.stmify.com/embed-free/v1/fifa-plus-uk-jw" width="100%" height="500px" marginheight="0" marginwidth="0" scrolling="no" frameborder="0" allowfullscreen allow="encrypted-media"></iframe>'
+        };
+
+        function loadVideo(id, name, element) {
+            // Update Video Container with the raw iframe string
+            document.getElementById('videoContainer').innerHTML = channelDatabase[id];
+            
+            // Update Channel Title
+            document.getElementById('currentChannelName').innerText = name;
+
+            // Update UI Active State
+            const items = document.querySelectorAll('.channel-item');
+            items.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
